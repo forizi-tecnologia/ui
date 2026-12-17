@@ -12,21 +12,18 @@ Forizi UI — Vue 3 + TypeScript + Vuetify 3 component library.
 - **Test watch**: `pnpm test:watch` — iterative mode
 - **Playground**: `pnpm dev:playground` — visual test environment
 
-## Slash commands (opencode)
+## AI Harness & Navigation (`.agents/`)
 
-- **`/unit-test <name>`** — Creates a unit test for a component, composable, or utility. Automatically follows the `unit-testing` and `code-style-frontend` skills, reads the source, finds similar tests as a pattern reference, creates the `.spec.ts` file, and runs `pnpm test` + `pnpm lint`.
-- **`/refactory <name>`** — Refactors a component, composable, or utility to strictly follow the BaseLib code style. Converts to Composition API (`<script setup>`), async/await, early return, correct types, single quotes, semicolons, Vuetify utilities in CSS, zero `any`, zero `!important`, self-documenting names (no comments), and more. Runs `pnpm check`, `pnpm build`, and `pnpm test` to verify.
-- **`/learn`** — Analyzes the session's `git diff` and updates documentation (ARCHITECTURE.md, COGNITIVE.md, skills) with new patterns, design decisions, and conventions discovered. Run it at the end of significant sessions.
-- **`/pipeline`** — Full pre-merge pipeline: diffs against `main`, checks unit-test coverage, detects breaking changes, reviews code style, fixes issues found, runs `pnpm check` + `pnpm build`, commits/pushes (ONLY in this context), and creates a GitHub merge request with an English description. To open the MR you must switch to the Forizi account with `gh auth switch --user forizi-tecnologia` (personal accounts have read-only access to the repo). Automatically loads the `unit-testing`, `code-review`, and `code-style-frontend` skills.
-
-## Before making changes
-
-Load the `code-style-frontend` skill — it contains the exact code rules and examples for this project. Follow it strictly.
+- **Centralized plugins (`forizi-core`, `stack-vue` via `~/.ai-framework`)**: `.agents/plugins.json`
+- **Pipeline & guard contract**: `.agents/harness.json`
+- **Ecosystem map & overrides**: `.agents/rules/ui-ecosystem.md`, `.agents/rules/project-overrides.md`
+- **Primary agent**: `fullstack-dev` (`agy --agent fullstack-dev`), orchestrating `frontend-dev`, `qa-engineer`, and `security-reviewer`
+- **Skills**: `/pipeline`, `/code-review`, `/code-review-vue`, `/testing-vue`, `/qa-edge-cases`, `/refactory`, `/aprender`, `/harness-guardian`
 
 ## Verification after changes
 
 Always run in this order:
-0. Load `code-review` skill and run through the checklist
+0. Run `/code-review` checklist (plus breaking-change detection on exports/props/emits)
 1. `pnpm check` — lint + test, zero warnings, all tests passing
 2. `pnpm build` — clean build, no type errors
 
