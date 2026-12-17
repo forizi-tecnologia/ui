@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "Forizi UI",
+    "slug": "ui",
+    "codeLanguage": "en",
+    "uiLanguage": "pt-BR"
+  },
+  "git": {
+    "baseBranch": "main",
+    "allowedBranchPrefixes": ["feature/", "fix/", "chore/"],
+    "ghUser": "forizi-tecnologia",
+    "ghRepo": "forizi-tecnologia/ui",
+    "restoreGhUser": "wallace-deeprocket",
+    "prLanguage": "en"
+  },
+  "commands": {
+    "backendBuild": null,
+    "backendTest": null,
+    "frontendBuild": "pnpm build",
+    "frontendLint": "pnpm lint",
+    "frontendTest": "pnpm test",
+    "e2eTest": null
+  },
+  "ecosystem": {
+    "indexFile": ".agents/rules/ui-ecosystem.md",
+    "flowsDir": ".agents/ecosystem"
+  },
+  "landing": {
+    "enabled": false,
+    "paths": []
+  },
+  "agents": {
+    "reviewers": ["security-reviewer"]
+  },
+  "guards": {
+    "backend": {
+      "enabled": false
+    },
+    "frontend": {
+      "enabled": true,
+      "pathPrefix": "src/",
+      "disallowVDialog": false,
+      "disallowOutlinedVariant": false,
+      "disallowHtmlComments": true,
+      "disallowIsHasPrefix": false
+    },
+    "extraDangerousPatterns": []
+  }
+}
